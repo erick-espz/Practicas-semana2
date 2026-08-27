@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="600.0" prefWidth="700.0" spacing="15.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tuempresa.registropaciente.PatientController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+   </padding>
+
+   <Label text="Registro de Pacientes">
+      <font>
+         <Font name="System Bold" size="20.0"/>
+      </font>
+   </Label>
+
+   <GridPane hgap="10.0" vgap="10.0">
+      <columnConstraints>
+         <ColumnConstraints minWidth="120.0"/>
+         <ColumnConstraints hgrow="ALWAYS" minWidth="150.0"/>
+      </columnConstraints>
+
+      <Label text="Nombres:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+      <TextField fx:id="nombresField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+      <Label text="Apellidos:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+      <TextField fx:id="apellidosField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+      <Label text="Fecha de nacimiento:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+      <DatePicker fx:id="fechaNacimientoPicker" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+   </GridPane>
+
+   <HBox spacing="10.0">
+      <Button onAction="#onAgregarClick" text="Agregar"/>
+      <Button onAction="#onActualizarClick" text="Actualizar"/>
+      <Button onAction="#onEliminarClick" text="Eliminar"/>
+      <Button onAction="#onLimpiarClick" text="Limpiar"/>
+   </HBox>
+
+   <Label fx:id="statusLabel"/>
+
+   <TableView fx:id="pacienteTable" VBox.vgrow="ALWAYS">
+      <columns>
+         <TableColumn fx:id="idColumn" prefWidth="50.0" text="ID"/>
+         <TableColumn fx:id="nombresColumn" prefWidth="150.0" text="Nombres"/>
+         <TableColumn fx:id="apellidosColumn" prefWidth="150.0" text="Apellidos"/>
+         <TableColumn fx:id="fechaNacimientoColumn" prefWidth="140.0" text="Fecha Nacimiento"/>
+      </columns>
+   </TableView>
+</VBox>
