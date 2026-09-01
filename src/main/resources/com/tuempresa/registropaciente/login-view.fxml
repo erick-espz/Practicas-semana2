@@ -10,9 +10,11 @@
     <padding>
         <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
     </padding>
-    <ImageView fitHeight="102.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
+
+    <!-- Aquí se agregó el fx:id para poder animarlo desde el controlador -->
+    <ImageView fx:id="candadoImageView" fitHeight="102.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
         <image>
-            <Image url="@../../../../java/com/tuempresa/registropaciente/imagen/simbolo-de-candado-de-bloqueo-para-interfaz-de-seguridad.png" />
+            <Image url="@imagen/simbolo-de-candado-de-bloqueo-para-interfaz-de-seguridad.png" />
         </image>
     </ImageView>
 
